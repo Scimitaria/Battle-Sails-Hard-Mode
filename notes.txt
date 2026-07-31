@@ -1,1 +1,6 @@
 "tripulantes" is crew
+
+Ideas:
+Increase gold to enemy nations
+Increase rate of disaster for player
+Improve in-battle logic

@@ -1,6 +1,21 @@
 "tripulantes" is crew
 
 Ideas:
-Increase gold to enemy nations
-Increase rate of disaster for player
+Increase rate of disaster for player -> Evento
 Improve in-battle logic
+
+Events:
+  In Timer_Cambiar_Nacion:
+    this.Eve = Math.floor(Math.random() * 20) + 1;
+    if(this.Eve <= 15 && this.A_Regiones[this.Zona]["BarcosMilitares"] > 0 || this.Eve == 16 && this.A_Regiones[this.Zona]["Fortalezas"] > 0 || this.Eve > 16) this.Evento()
+  this.Eve, in Evento:
+    <= 15: destroy boat
+    == 16: destroy fort
+    >= 17: beneficial
+
+    1-3: reefs
+    4-7: storm
+    8-15: pirates
+    16: earthquake
+    17-19: map
+    20: reinforcement

@@ -933,15 +933,15 @@ package BattleSails_fla {
          },{
             "Nombre":"Reinforcement",
             "Descripcion":"Receive a boat from Europe to reinforce your Capital region.",
-            "Turnos":1,
-            "TurnosRestantes":1,
+            "Turnos":2,
+            "TurnosRestantes":2,
             "Disponible":"si",
             "Desarrollado":"no"
          },{
             "Nombre":"Military Shipyard",
             "Descripcion":"Allows the construction of Frigates.",
-            "Turnos":3,
-            "TurnosRestantes":3,
+            "Turnos":4,
+            "TurnosRestantes":4,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
@@ -961,15 +961,15 @@ package BattleSails_fla {
          },{
             "Nombre":"Recruitment",
             "Descripcion":"+10% Crew in ships.",
-            "Turnos":3,
-            "TurnosRestantes":3,
+            "Turnos":4,
+            "TurnosRestantes":4,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
             "Nombre":"Navy Academy",
             "Descripcion":"+1 Movement to your ships.",
-            "Turnos":2,
-            "TurnosRestantes":2,
+            "Turnos":3,
+            "TurnosRestantes":3,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
@@ -982,8 +982,8 @@ package BattleSails_fla {
          },{
             "Nombre":"War taxes",
             "Descripcion":"You receive 100 gold.",
-            "Turnos":1,
-            "TurnosRestantes":1,
+            "Turnos":2,
+            "TurnosRestantes":2,
             "Disponible":"si",
             "Desarrollado":"no"
          },{
@@ -1039,15 +1039,15 @@ package BattleSails_fla {
          },{
             "Nombre":"Reinforcement",
             "Descripcion":"Receive a boat from Europe to reinforce your Capital region.",
-            "Turnos":1,
-            "TurnosRestantes":1,
+            "Turnos":2,
+            "TurnosRestantes":2,
             "Disponible":"si",
             "Desarrollado":"no"
          },{
             "Nombre":"Military Shipyard",
             "Descripcion":"Allows the construction of Frigates.",
-            "Turnos":3,
-            "TurnosRestantes":3,
+            "Turnos":4,
+            "TurnosRestantes":4,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
@@ -1067,15 +1067,15 @@ package BattleSails_fla {
          },{
             "Nombre":"Recruitment",
             "Descripcion":"+10% Crew in ships.",
-            "Turnos":3,
-            "TurnosRestantes":3,
+            "Turnos":4,
+            "TurnosRestantes":4,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
             "Nombre":"Navy Academy",
             "Descripcion":"+1 Movement to your ships.",
-            "Turnos":2,
-            "TurnosRestantes":2,
+            "Turnos":3,
+            "TurnosRestantes":3,
             "Disponible":"no",
             "Desarrollado":"no"
          },{
@@ -1088,8 +1088,8 @@ package BattleSails_fla {
          },{
             "Nombre":"War taxes",
             "Descripcion":"You receive 100 gold.",
-            "Turnos":1,
-            "TurnosRestantes":1,
+            "Turnos":2,
+            "TurnosRestantes":2,
             "Disponible":"si",
             "Desarrollado":"no"
          },{
@@ -1191,9 +1191,7 @@ package BattleSails_fla {
             "Coste":30
          }];
          this.I = 1;
-         this.I = 1;
-         while(this.I <= 4)
-         {
+         while(this.I <= 4) {
             this.A_Naciones[this.I]["Oro"] = 100;
             ++this.I;
          }
@@ -2807,7 +2805,7 @@ package BattleSails_fla {
                }
                ++this.Ind;
             }
-            this.A_Naciones[this.V_JugadorIndiceNacion]["Oro"] += this.Cant2;
+            this.A_Naciones[this.V_JugadorIndiceNacion]["Oro"] += int(this.Cant2*(2/3));/*
             if(this.A_Regiones[this.A_Naciones[this.V_JugadorIndiceNacion]["Capital"]]["BarcosMilitares"] < 6) {
                this.Cant = Math.floor(Math.random() * 5) + 1;
                if(this.Cant == 1) {
@@ -2819,7 +2817,7 @@ package BattleSails_fla {
                   this.A_Eventos[this.V_Eventos][0] = "MasBarcos";
                   this.A_Eventos[this.V_Eventos][1] = "You have received reinforcements in " + this.A_Regiones[this.A_Naciones[this.V_JugadorIndiceNacion]["Capital"]]["Nombre"] + ". +1 " + this.A_TiposBarco[this.Cant3]["Tipo"] + ".";
                }
-            }
+            }*/
             if(this.DesarrollandoTecnologia == true) {
                --this.A_Techs[this.V_Tecnologia]["TurnosRestantes"];
                if(this.A_Techs[this.V_Tecnologia]["TurnosRestantes"] == 0) {
@@ -2837,12 +2835,12 @@ package BattleSails_fla {
             }
             this.Cant = Math.floor(Math.random() * 20) + 1;
             this.Cant2 = Math.ceil(this.V_JugadorRegiones + 1);
-            if(this.Cant2 <= this.Cant && this.V_JugadorRegiones > 0) {
+            if(this.Cant2 <= this.Cant && this.V_JugadorRegiones > 0) {//TODO: this is disaster?
                this.Cant3 = Math.floor(Math.random() * this.A_JugadorRegiones.length);
                this.Zona = this.A_JugadorRegiones[this.Cant3];
                this.Eve = Math.floor(Math.random() * 20) + 1;
                if(this.Eve <= 15 && this.A_Regiones[this.Zona]["BarcosMilitares"] > 0 || this.Eve == 16 && this.A_Regiones[this.Zona]["Fortalezas"] > 0 || this.Eve > 16) {
-                  if(this.Eve >= 8 && this.Eve <= 15) {
+                  if(this.Eve >= 8 && this.Eve <= 15) {//Decreases likelihood of pirate attacks
                      if(this.A_Techs[13]["Desarrollado"] == "si") {
                         this.Cant3 = Math.floor(Math.random() * 4) + 1;
                         if(this.Cant3 > 2) this.Evento();
@@ -2949,8 +2947,8 @@ package BattleSails_fla {
                      ++this.Ind;
                   }
                   if(this.V_Turno > 1) {
-                     if(this.V_Dificultad == "Normal") this.Cant2 *= 2;
-                     else if(this.V_Dificultad == "Hard") this.Cant2 *= 4;
+                     if(this.V_Dificultad == "Normal") this.Cant2 *= 3;
+                     else if(this.V_Dificultad == "Hard") this.Cant2 *= 6;
                      this.A_Naciones[this.Nacion]["Oro"] += this.Cant2;
                   }
                }
@@ -3018,6 +3016,7 @@ package BattleSails_fla {
          var _loc2_:* = undefined;
          var _loc3_:int = 0;
          if(MisGlobales.vars.V_Sonido == true) this.Sonido_Evento.play();
+         //TODO: make disasters more common
          if(this.Eve >= 1 && this.Eve <= 3 && this.A_Regiones[this.Zona]["BarcosMilitares"] > 0) {
             _loc2_ = Math.floor(Math.random() * 4) + 1;
             ++this.V_JugadorTotalBarcosPerdidos;
@@ -6990,7 +6989,6 @@ package BattleSails_fla {
          this.C_Tutorial.B_Siguiente.removeEventListener(MouseEvent.MOUSE_UP,this.Siguiente_Tutorial);
          gotoAndStop(30);
       }
-      
       public function Siguiente_Tutorial(param1:MouseEvent) : void {
          if(MisGlobales.vars.V_Sonido == true) this.Sonido_RegionClick.play();
          this.C_Tutorial.B_Anterior.addEventListener(MouseEvent.MOUSE_UP,this.Anterior_Tutorial);
@@ -7003,7 +7001,6 @@ package BattleSails_fla {
          this.C_Tutorial.gotoAndStop(this.Cant);
          this.C_Tutorial.T_Pagina.text = this.Cant + "/9";
       }
-      
       public function Anterior_Tutorial(param1:MouseEvent) : void {
          if(MisGlobales.vars.V_Sonido == true) this.Sonido_RegionClick.play();
          this.C_Tutorial.B_Siguiente.addEventListener(MouseEvent.MOUSE_UP,this.Siguiente_Tutorial);
